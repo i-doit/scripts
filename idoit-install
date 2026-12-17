@@ -1101,13 +1101,23 @@ function configureApache {
     local a2_en_site=""
     local a2_dis_site=""
     local hostname=""
+    local server_name_line=""
 
     log "Configure Apache Web server"
 
     ## Same host name as in the certificate:
-    hostname="${IDOIT_FQDN:-$(identifyHostname)}"
+    if [[ -n "$IDOIT_FQDN" ]]; then
+        isValidHostname "$IDOIT_FQDN" || abort "Invalid host name '${IDOIT_FQDN}' in IDOIT_FQDN"
+        hostname="$IDOIT_FQDN"
+    else
+        hostname="$(identifyHostname)"
+    fi
 
-    isValidHostname "$hostname" || abort "Invalid host name '${hostname}'. Please set IDOIT_FQDN."
+    if isValidHostname "$hostname"; then
+        server_name_line="ServerName ${hostname}"
+    else
+        log "Warning: Host name '${hostname}' is not valid, Apache gets no ServerName. Set IDOIT_FQDN to fix this."
+    fi
 
     case "$OS" in
     "el9" | "el10")
@@ -1162,7 +1172,7 @@ EOF
 
         cat <<EOF >${APACHE_CONFIG_FILE} || abort "Unable to create and edit file '${APACHE_CONFIG_FILE}'"
 
-ServerName ${hostname}
+${server_name_line}
 
 <VirtualHost *:80>
     ServerAdmin i-doit@example.net
@@ -1213,7 +1223,7 @@ EOF
         a2_dis_mod=$(command -v a2dismod || true)
 
         cat <<EOF >${APACHE_CONFIG_FILE} || abort "Unable to create and edit file '${APACHE_CONFIG_FILE}'"
-ServerName ${hostname}
+${server_name_line}
 
 <VirtualHost *:80>
     ServerAdmin i-doit@example.net
