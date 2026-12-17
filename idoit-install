@@ -185,6 +185,9 @@ function execute {
     if [[ "$IDOIT_HTTPS_MODE" != "none" ]]; then
         checkHTTPSSettings
         askFQDN
+    elif [[ -n "$IDOIT_FQDN" ]] && ! isValidHostname "$IDOIT_FQDN"; then
+        ## Apache takes its ServerName from IDOIT_FQDN, so stop before the first change of the system:
+        abort "Invalid host name '${IDOIT_FQDN}' in IDOIT_FQDN"
     fi
 
     askVariant
