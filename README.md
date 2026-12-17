@@ -87,6 +87,8 @@ sudo ./idoit-install
 
 The script will ask you several questions. All of them have default answers. This allows you to just hit `ENTER` whenever a user interaction is needed.
 
+If you skip the configuration of the Apache Web server but let the script download and install i-doit, it configures the Apache Web server (and HTTPS, if enabled) anyway before it installs i-doit, because i-doit needs its virtual host.
+
 Before the first change of the system, the script asks for the HTTPS mode, the certificate files, the host name and the variant, and it checks the presets (see below) for these settings, the RAM for MariaDB, the passwords and the e-mail address for cron jobs. Invalid answers are asked again. Invalid presets stop an unattended run with a message which names the variable or file to fix. Exception: the password of a remote MariaDB administrator is only checked later, when the database is set up.
 
 Options:

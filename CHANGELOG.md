@@ -53,6 +53,7 @@ Note: We moved this repository to [a new location](http://github.com/i-doit/scri
 -   `idoit-install`: Keep the database password out of the process list for backup and restore
 -   `idoit-install`: Keep logs private and make reruns safe
 -   `idoit-install`: Stop before the first change of the system if i-doit is already installed
+-   `idoit-install`: Configure the Apache Web server before installing i-doit if this step was skipped, so i-doit is not served without its virtual host
 -   `idoit-install`: Label the i-doit directory persistently for SELinux
 -   `idoit-install`: Set the AppArmor profile of PHP-FPM to complain mode on SLES
 -   `idoit-install`: Install and enable a cron daemon and the CA certificates on minimal systems
