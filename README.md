@@ -18,14 +18,17 @@ The script [`idoit-install`](idoit-install) allows you to easily install the **l
 
 on a **fresh installation of a GNU/Linux operating system**. Supported OSs are:
 
-| Operating system                    | Notes                                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------------------- |
-| Debian GNU/Linux 13 "trixie"        | **Recommended**                                                                         |
-| Ubuntu Linux 24.04 LTS "noble"      |                                                                                         |
-| Red Hat Enterprise Linux (RHEL) 10  | Needs a registered system; enables BaseOS, AppStream and CodeReady Linux Builder        |
-| Rocky Linux 10                      | Uses the CRB and EPEL repositories                                                      |
-| Red Hat Enterprise Linux (RHEL) 9   | Needs a registered system; without the PHP extensions imagick and memcached             |
-| SUSE Linux Enterprise Server 15 SP6 | Needs a registered system; activates the required SUSE modules and SUSE Package Hub     |
+| Operating system                    | Notes                                                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Debian GNU/Linux 13 "trixie"        | **Recommended**                                                                        |
+| Ubuntu Linux 24.04 LTS "noble"      |                                                                                        |
+| Red Hat Enterprise Linux (RHEL) 10  | Needs a registered system; enables BaseOS, AppStream and CodeReady Linux Builder       |
+| Rocky Linux 10, AlmaLinux 10        | Uses the CRB and EPEL repositories                                                     |
+| Oracle Linux 10                     | Uses the CodeReady Builder and Oracle EPEL repositories                                |
+| Red Hat Enterprise Linux (RHEL) 9   | Needs a registered system; without the PHP extensions imagick and memcached            |
+| Rocky Linux 9, AlmaLinux 9          | Uses the CRB and EPEL repositories; without the PHP extensions imagick and memcached   |
+| Oracle Linux 9                      | Uses the CodeReady Builder and Oracle EPEL repositories; without imagick and memcached |
+| SUSE Linux Enterprise Server 15 SP6 | Needs a registered system; activates the required SUSE modules and SUSE Package Hub    |
 
 Other operating systems and versions are rejected.
 
@@ -125,7 +128,7 @@ The script only supports a fresh installation. It detects an existing one by a n
 -   `console.php` runs via `sudo`. `sudo` usually logs the whole command line including these passwords, for example to the auth log or the journal. Delete these log entries or change the passwords after the installation.
 -   Passwords which you pass as environment variables on the command line end up in the shell history. Let the script ask for them or generate them, or preset them as `root` with `export` statements in a file which only `root` may read, and load it before you run the script, for example `. /root/idoit-install.env && ./idoit-install`.
 -   The downloaded i-doit ZIP file is only checked for integrity with `unzip -t`. The script does not verify a checksum or a signature.
--   RHEL and Rocky Linux with SELinux in mode enforcing: If you connect JDisc Discovery later, the knowledge base optionally labels its port 25321/tcp for SELinux: `sudo semanage port -a -t postgresql_port_t -p tcp 25321`. The script does not run this command.
+-   RHEL, Rocky Linux, AlmaLinux and Oracle Linux with SELinux in mode enforcing: If you connect JDisc Discovery later, the knowledge base optionally labels its port 25321/tcp for SELinux: `sudo semanage port -a -t postgresql_port_t -p tcp 25321`. The script does not run this command.
 
 ### Unattended installation
 
@@ -317,20 +320,20 @@ As already mentioned before some scripts provide configuration settings. These s
 
 There is a default configuration file you may use: [`i-doit.sh`](i-doit.sh)
 
-| Setting            | Default Value                                                          | Description                                                   |
-| ------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `CONSOLE_BIN`      | `/usr/local/bin/idoit`                                                 | See "Easy-use of the i-doit CLI"                              |
-| `CONSOLE_CONFIG`   | `/etc/i-doit/console.ini`                                              | Credentials of the i-doit user who executes the jobs          |
-| `APACHE_USER`      | `www-data` (Debian/Ubuntu), `apache` (RHEL/Rocky), `wwwrun` (SLES)     | User who runs Apache Web server                               |
-| `SYSTEM_DATABASE`  | `idoit_system`                                                         | i-doit's system database                                      |
-| `TENANT_DATABASE`  | `idoit_data`                                                           | i-doit's tenant database                                      |
-| `TENANT_ID`        | `1`                                                                    | Tenant ID                                                     |
-| `MARIADB_USERNAME` | `idoit`                                                                | MariaDB user for i-doit                                       |
-| `MARIADB_PASSWORD` | empty (set by `idoit-install`)                                         | Password for this user                                        |
-| `MARIADB_HOSTNAME` | `localhost`                                                            | `localhost` uses a local UNIX socket for a better performance |
-| `INSTANCE_PATH`    | `/var/www/html` (Debian/Ubuntu/RHEL/Rocky), `/srv/www/htdocs` (SLES)   | In which directory is i-doit located?                         |
-| `BACKUP_DIR`       | `/var/backups/i-doit`                                                  | Directory for local backups                                   |
-| `BACKUP_AGE`       | `30`                                                                   | Max. age of backup files (in days); `0` disables it           |
+| Setting            | Default Value                                                                  | Description                                                   |
+| ------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `CONSOLE_BIN`      | `/usr/local/bin/idoit`                                                         | See "Easy-use of the i-doit CLI"                              |
+| `CONSOLE_CONFIG`   | `/etc/i-doit/console.ini`                                                      | Credentials of the i-doit user who executes the jobs          |
+| `APACHE_USER`      | `www-data` (Debian/Ubuntu), `apache` (RHEL and derivatives), `wwwrun` (SLES)   | User who runs Apache Web server                               |
+| `SYSTEM_DATABASE`  | `idoit_system`                                                                 | i-doit's system database                                      |
+| `TENANT_DATABASE`  | `idoit_data`                                                                   | i-doit's tenant database                                      |
+| `TENANT_ID`        | `1`                                                                            | Tenant ID                                                     |
+| `MARIADB_USERNAME` | `idoit`                                                                        | MariaDB user for i-doit                                       |
+| `MARIADB_PASSWORD` | empty (set by `idoit-install`)                                                 | Password for this user                                        |
+| `MARIADB_HOSTNAME` | `localhost`                                                                    | `localhost` uses a local UNIX socket for a better performance |
+| `INSTANCE_PATH`    | `/var/www/html` (Debian/Ubuntu/RHEL and derivatives), `/srv/www/htdocs` (SLES) | In which directory is i-doit located?                         |
+| `BACKUP_DIR`       | `/var/backups/i-doit`                                                          | Directory for local backups                                   |
+| `BACKUP_AGE`       | `30`                                                                           | Max. age of backup files (in days); `0` disables it           |
 
 `idoit-install` writes this file with the values of your installation and makes it readable only by `root`.
 

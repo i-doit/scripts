@@ -17,7 +17,7 @@ Note: We moved this repository to [a new location](http://github.com/i-doit/scri
 
 ### Added
 
--   `idoit-install`: Add support for Debian GNU/Linux 13 "trixie", Ubuntu Linux 24.04 LTS, RHEL 9, RHEL 10, Rocky Linux 10 and SLES 15 SP6
+-   `idoit-install`: Add support for Debian GNU/Linux 13 "trixie", Ubuntu Linux 24.04 LTS, RHEL 9 and 10, Rocky Linux 9 and 10, AlmaLinux 9 and 10, Oracle Linux 9 and 10 and SLES 15 SP6
 -   `idoit-install`: Add EVAL installation routine and set it as default
 -   `idoit-install`: Create the first tenant via `console.php`; its name defaults to `IDOIT_DEFAULT_TENANT`
 -   `idoit-install`: Add unattended mode (`IDOIT_UNATTENDED=1` or no terminal on stdin)

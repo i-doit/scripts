@@ -422,7 +422,7 @@ function identifyOS {
         PHP_FPM_UNIT="php8.3-fpm"
         CRON_UNIT="cron"
         ;;
-    rhel:9.* | rhel:10.* | rocky:10.*)
+    rhel:9.* | rhel:10.* | rocky:9.* | rocky:10.* | almalinux:9.* | almalinux:10.* | ol:9.* | ol:10.*)
         case "${PLATFORM_ID:-}" in
         "platform:el9")
             OS="el9"
@@ -471,7 +471,9 @@ function identifyOS {
         log "    Debian GNU/Linux 13"
         log "    Ubuntu 24.04 LTS"
         log "    Red Hat Enterprise Linux 9 and 10"
-        log "    Rocky Linux 10"
+        log "    Rocky Linux 9 and 10"
+        log "    AlmaLinux 9 and 10"
+        log "    Oracle Linux 9 and 10"
         log "    SUSE Linux Enterprise Server 15 SP6"
         abort "Operating system ${PRETTY_NAME} is not supported"
         ;;
@@ -760,6 +762,16 @@ function configureEL {
         log "Enable CodeReady Linux Builder repository"
         subscription-manager repos --enable "codeready-builder-for-rhel-${major}-$(arch)-rpms" ||
             abort "Unable to enable CodeReady Linux Builder repository"
+        ;;
+    "ol")
+        log "Install EPEL ${major} repository"
+        dnf --assumeyes --quiet install "oracle-epel-release-el${major}" ||
+            abort "Unable to install EPEL repository"
+
+        ## Provides dependencies for EPEL packages:
+        log "Enable CodeReady Builder repository"
+        dnf config-manager --set-enabled "ol${major}_codeready_builder" ||
+            abort "Unable to enable CodeReady Builder repository"
         ;;
     *)
         log "Install EPEL ${major} repository"
@@ -2653,7 +2665,7 @@ function checkRequiredCommands {
     done
 
     if [[ -n "$missing_commands" ]]; then
-        abort "Missing commands:${missing_commands}\nPlease install them, for example getopt with package util-linux and vmstat with package procps (procps-ng on RHEL and Rocky Linux)."
+        abort "Missing commands:${missing_commands}\nPlease install them, for example getopt with package util-linux and vmstat with package procps (procps-ng on RHEL and its derivatives)."
     fi
 }
 
