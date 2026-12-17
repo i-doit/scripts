@@ -29,6 +29,7 @@ on a **fresh installation of a GNU/Linux operating system**. Supported OSs are:
 | Rocky Linux 9, AlmaLinux 9          | Uses the CRB and EPEL repositories; without the PHP extensions imagick and memcached   |
 | Oracle Linux 9                      | Uses the CodeReady Builder and Oracle EPEL repositories; without imagick and memcached |
 | SUSE Linux Enterprise Server 15 SP6 | Needs a registered system; activates the required SUSE modules and SUSE Package Hub    |
+| SUSE Linux Enterprise Server 15 SP7 | Needs a registered system; activates the required SUSE modules and SUSE Package Hub    |
 
 Other operating systems and versions are rejected.
 

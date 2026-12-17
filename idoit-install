@@ -449,7 +449,7 @@ function identifyOS {
         PHP_FPM_UNIT="php-fpm"
         CRON_UNIT="crond"
         ;;
-    sles:15.6)
+    sles:15.6 | sles:15.7)
         OS="sles15"
         : "${INSTALL_DIR:="/srv/www/htdocs"}"
         APACHE_USER="wwwrun"
@@ -474,7 +474,7 @@ function identifyOS {
         log "    Rocky Linux 9 and 10"
         log "    AlmaLinux 9 and 10"
         log "    Oracle Linux 9 and 10"
-        log "    SUSE Linux Enterprise Server 15 SP6"
+        log "    SUSE Linux Enterprise Server 15 SP6 and SP7"
         abort "Operating system ${PRETTY_NAME} is not supported"
         ;;
     esac
