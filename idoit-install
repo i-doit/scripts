@@ -62,7 +62,7 @@ IFS=$'\n\t'
 : "${IDOIT_HTTPS_REDIRECT:="yes"}"
 ## Send the Strict-Transport-Security header (yes or no):
 : "${IDOIT_HSTS:="no"}"
-## Host name in the certificate, leave empty for "hostname -f":
+## Host name in the certificate and the Apache ServerName, leave empty for "hostname -f":
 : "${IDOIT_FQDN:=""}"
 ## Own certificate, private key and optional intermediate certificates (PEM) for mode "custom":
 : "${IDOIT_TLS_CERT:=""}"
@@ -1104,11 +1104,10 @@ function configureApache {
 
     log "Configure Apache Web server"
 
-    hostname="$(cat /etc/hostname 2>/dev/null || true)"
+    ## Same host name as in the certificate:
+    hostname="${IDOIT_FQDN:-$(identifyHostname)}"
 
-    if [[ -z "$hostname" ]]; then
-        hostname="$(hostname)" || abort "Unable to identify host name"
-    fi
+    isValidHostname "$hostname" || abort "Invalid host name '${hostname}'. Please set IDOIT_FQDN."
 
     case "$OS" in
     "el9" | "el10")
@@ -1335,6 +1334,23 @@ function checkHTTPSSettings {
     done
 }
 
+## Fully qualified host name if available:
+function identifyHostname {
+    local name=""
+
+    name="$(hostname -f 2>/dev/null || true)"
+
+    if [[ -z "$name" ]]; then
+        name="$(cat /etc/hostname 2>/dev/null || true)"
+    fi
+
+    if [[ -z "$name" ]]; then
+        name="$(hostname 2>/dev/null || true)"
+    fi
+
+    echo "$name"
+}
+
 function isValidHostname {
     [[ "$1" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]]
 }
@@ -1344,7 +1360,7 @@ function askFQDN {
     local fqdn=""
 
     if [[ -z "$IDOIT_FQDN" ]]; then
-        IDOIT_FQDN="$(hostname -f 2>/dev/null || cat /etc/hostname 2>/dev/null || true)"
+        IDOIT_FQDN="$(identifyHostname)"
     fi
 
     while true; do

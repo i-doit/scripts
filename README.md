@@ -167,7 +167,7 @@ These settings may be set as environment variables:
 | `IDOIT_HTTPS_MODE`                | `selfsigned`                                | `none`, `selfsigned` or `custom`                                                     |
 | `IDOIT_HTTPS_REDIRECT`            | `yes`                                       | Redirect HTTP to HTTPS (`yes` or `no`)                                               |
 | `IDOIT_HSTS`                      | `no`                                        | Send the header `Strict-Transport-Security` (`yes` or `no`)                          |
-| `IDOIT_FQDN`                      | output of `hostname -f`                     | Host name in the certificate                                                         |
+| `IDOIT_FQDN`                      | output of `hostname -f`                     | Host name in the certificate and the Apache `ServerName`                             |
 | `TLS_DIR`                         | `/etc/i-doit/tls`                           | Directory for certificate and private key                                            |
 | `IDOIT_TLS_CERT`                  | empty                                       | Own certificate (PEM) for mode `custom`                                              |
 | `IDOIT_TLS_KEY`                   | empty                                       | Unencrypted private key (PEM) for mode `custom`                                      |
