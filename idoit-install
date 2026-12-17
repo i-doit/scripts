@@ -251,6 +251,19 @@ function execute {
     log "\\n--------------------------------------------------------------------------------\\n"
 
     if askYesNo "Do you want to download and install i-doit automatically?"; then
+        ## i-doit needs its VHost; configure Apache now if it was skipped above:
+        if [[ ! -f "$APACHE_CONFIG_FILE" ]]; then
+            log "i-doit needs the Apache VHost '${APACHE_CONFIG_FILE}', configure the Apache Web server now"
+
+            configureApache
+
+            log "\\n--------------------------------------------------------------------------------\\n"
+
+            configureHTTPS
+
+            log "\\n--------------------------------------------------------------------------------\\n"
+        fi
+
         prepareIDoit
         updateApacheConfig
         installIDoit
