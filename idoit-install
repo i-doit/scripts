@@ -631,26 +631,11 @@ function checkSoftwareRequirements {
     if [[ -x "$PHP_BIN" ]]; then
         log "Check for installed PHP extensions…"
 
-        case "$OS" in
-        ## EPEL has no imagick and memcached for the PHP 8.3 module on EL 9:
-        "el9")
-            local phpExtensions=(bcmath ctype curl fileinfo gd json ldap
-                mbstring mysqli mysqlnd pgsql session soap xml xmlwriter zip)
-            ;;
-        ## imagick is not installed on Oracle Linux 10 (see configureEL):
-        "el10")
-            local phpExtensions=(bcmath ctype curl fileinfo gd json ldap
-                mbstring memcached mysqli mysqlnd pgsql session soap xml xmlwriter zip)
-
-            if [[ "$ID" != "ol" ]]; then
-                phpExtensions+=(imagick)
-            fi
-            ;;
-        *)
-            local phpExtensions=(bcmath ctype curl fileinfo gd imagick json ldap
-                mbstring memcached mysqli mysqlnd pgsql session soap xml xmlwriter zip)
-            ;;
-        esac
+        ## Extensions i-doit needs to run: REQUIRED_PHP_EXTENSIONS of i-doit 39
+        ## (isys_application) plus dom, fileinfo, filter, openssl, xmlreader and xmlwriter.
+        ## Optional extensions like imagick, memcached and soap are not checked:
+        local phpExtensions=(curl dom fileinfo filter gd json ldap libxml mbstring mysqli
+            openssl pcre pdo phar session simplexml sockets spl xml xmlreader xmlwriter zip zlib)
 
         phpModules=$("$PHP_BIN" -m) || abort "Unable to list PHP extensions"
 
@@ -925,7 +910,7 @@ function configureSLES15 {
         php8 php8-bcmath php8-bz2 php8-ctype php8-curl php8-fileinfo php8-fpm php8-gd php8-gettext \
         php8-imagick php8-ldap php8-mbstring php8-memcached php8-mysql php8-odbc php8-opcache \
         php8-openssl php8-pdo php8-pgsql php8-phar php8-posix php8-snmp php8-soap php8-sockets \
-        php8-sqlite php8-xmlwriter php8-zip php8-zlib || abort "Unable to install required software packages"
+        php8-sqlite php8-dom php8-xmlreader php8-xmlwriter php8-zip php8-zlib || abort "Unable to install required software packages"
 
     zypper --quiet --non-interactive clean || abort "Unable to clean up cached software packages"
 
