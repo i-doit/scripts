@@ -637,6 +637,15 @@ function checkSoftwareRequirements {
             local phpExtensions=(bcmath ctype curl fileinfo gd json ldap
                 mbstring mysqli mysqlnd pgsql session soap xml xmlwriter zip)
             ;;
+        ## imagick is not installed on Oracle Linux 10 (see configureEL):
+        "el10")
+            local phpExtensions=(bcmath ctype curl fileinfo gd json ldap
+                mbstring memcached mysqli mysqlnd pgsql session soap xml xmlwriter zip)
+
+            if [[ "$ID" != "ol" ]]; then
+                phpExtensions+=(imagick)
+            fi
+            ;;
         *)
             local phpExtensions=(bcmath ctype curl fileinfo gd imagick json ldap
                 mbstring memcached mysqli mysqlnd pgsql session soap xml xmlwriter zip)
@@ -796,7 +805,13 @@ function configureEL {
     "el10")
         ## EPEL packages are built against the default PHP version,
         ## which is not the case for the PHP 8.3 module on EL 9:
-        phpPackages+=(php-pecl-imagick php-pecl-memcached)
+        phpPackages+=(php-pecl-memcached)
+
+        ## Oracle EPEL 10 builds php-pecl-imagick against PHP 8.4, but Oracle Linux 10
+        ## ships PHP 8.3. imagick is optional for i-doit, so it is skipped there:
+        if [[ "$ID" != "ol" ]]; then
+            phpPackages+=(php-pecl-imagick)
+        fi
         ;;
     esac
 
