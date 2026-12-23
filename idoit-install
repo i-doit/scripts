@@ -1819,13 +1819,15 @@ function configureMariaDB {
 
     ## Check MariaDB version:
     local mariadb_version=""
+    local mariadb_version_line=""
 
-    if [[ "$OS" == "debian13" ]]; then
-        ## MariaDB 11.8 on Debian 13 prints "from 11.8.x-MariaDB" instead of "Distrib 11.8.x-MariaDB":
-        mariadb_version=$(mysql --version | head -n1 | sed -e 's/.*from \([0-9]*\.[0-9]*\).*/\1/')
-    else
-        ## All other platforms print "Distrib x.y.z-MariaDB":
-        mariadb_version=$(mysql --version | head -n1 | sed -e 's/.* Distrib \([0-9]*\.[0-9]*\).*/\1/')
+    ## Older clients print "Distrib x.y.z-MariaDB", MariaDB 11.8 (Debian 13, SLES 15 SP7) prints "from x.y.z-MariaDB".
+    ## Detect the format instead of the platform:
+    mariadb_version_line=$(mysql --version 2>/dev/null | head -n1)
+    mariadb_version=$(echo "$mariadb_version_line" | sed -n -e 's/.* \(Distrib\|from\) \([0-9]*\.[0-9]*\)\.[0-9]*-MariaDB.*/\2/p')
+
+    if [[ -z "$mariadb_version" ]]; then
+        mariadb_version="$mariadb_version_line"
     fi
 
     case "$mariadb_version" in
